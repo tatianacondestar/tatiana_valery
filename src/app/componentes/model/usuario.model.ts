@@ -1,0 +1,50 @@
+export interface Geo {
+  lat: string;
+  lng: string;
+}
+
+
+export interface Address {
+  street: string;
+  suite: string;
+  city: string;
+  zipcode: string;
+  geo: Geo;
+}
+
+
+export interface Company {
+  name: string;
+  catchPhrase: string;
+  bs: string;
+}
+
+
+// Usuario completo (GET)
+export interface Usuario {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
+  address: Address;
+  phone: string;
+  website: string;
+  company: Company;
+}
+
+
+// Usuario para crear (POST)
+export interface UsuarioCreate {
+  name: string;
+  username: string;
+  email: string;
+  address?: Address;
+  phone?: string;
+  website?: string;
+  company?: Company;
+}
+
+
+
+
+

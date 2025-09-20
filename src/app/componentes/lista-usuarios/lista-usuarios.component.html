@@ -1,0 +1,39 @@
+<form (ngSubmit)="crearUsuario()" #usuarioForm="ngForm" class="form-agregar">
+  <input type="text" name="name" [(ngModel)]="nuevoUsuario.name" placeholder="Nombre" required>
+  <input type="text" name="username" [(ngModel)]="nuevoUsuario.username" placeholder="Username" required>
+  <input type="email" name="email" [(ngModel)]="nuevoUsuario.email" placeholder="Email" required>
+  <button type="submit">Agregar Usuario</button>
+</form>
+
+<table class="usuarios-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let usuario of usuarios">
+      <td>{{ usuario.id }}</td>
+      <td>{{ usuario.name }}</td>
+      <td>{{ usuario.username }}</td>
+      <td>{{ usuario.email }}</td>
+      <td>
+        <button (click)="verDetalle(usuario)">Ver detalle</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 🔹 Modal reutilizando el componente hijo -->
+<div class="modal" *ngIf="usuarioSeleccionado">
+  <div class="modal-content">
+    <app-detalle-usuario
+      [usuario]="usuarioSeleccionado"
+      (cerrarDetalle)="cerrarModal()">
+    </app-detalle-usuario>
+  </div>
+</div>
